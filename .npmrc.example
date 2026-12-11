@@ -1,0 +1,8 @@
+# Copy to a local, ignored .npmrc only when installing private DigiCert packages.
+# Export tokens in your shell; never commit credential values.
+@digicert:registry=https://npm.pkg.github.com
+//npm.pkg.github.com/:_authToken=${GH_NPM_TOKEN}
+
+# Dcone's Font Awesome Pro transitive packages resolve here.
+@fortawesome:registry=https://npm.fontawesome.com/
+//npm.fontawesome.com/:_authToken=${FONTAWESOME_NPM_TOKEN}

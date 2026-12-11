@@ -1,0 +1,22 @@
+{
+  "foundationVersion": "1.0.0-candidate",
+  "sharedSchema": "migration-019-multi-product-foundation",
+  "sharedFoundationPaths": [
+    "src/**",
+    "docs/**",
+    "scripts/**",
+    "tools/**"
+  ],
+  "productWorkspace": "src/projects/**",
+  "productOwnedProtectedPaths": [
+    "design-hub.config.ts",
+    "src/projects/**",
+    "public/product-assets/**",
+    "src/data/**",
+    "supabase/product-extensions/**",
+    "vercel.json",
+    ".vercel/**",
+    ".env.local"
+  ],
+  "upgradePolicy": "Foundation upgrades must not automatically overwrite product-owned paths."
+}

@@ -1,0 +1,42 @@
+{
+  "name": "design-hub-foundation",
+  "private": true,
+  "version": "1.0.0-candidate",
+  "description": "Reusable, product-configured Design Hub foundation for DigiCert product teams.",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "lint": "eslint src scripts",
+    "preview": "vite preview",
+    "verify:foundation": "node scripts/verify-foundation.mjs",
+    "verify:product-compat": "node --env-file=.env.local scripts/verify-product-compat.ts",
+    "design:check": "node tools/design-check/check-design.mjs src/pages/ProjectBoardPage --design docs/strata/DESIGN.md && node tools/design-check/check-design.mjs src/components --design docs/strata/DESIGN.md"
+  },
+  "dependencies": {
+    "@digicert/dcone-common-ui": "11.27.0",
+    "@supabase/supabase-js": "^2.118.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-router-dom": "^7.18.5"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^24.13.2",
+    "@types/react": "^19.2.17",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.3",
+    "eslint": "^10.6.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.7.0",
+    "sass": "^1.102.0",
+    "typescript": "~6.0.2",
+    "typescript-eslint": "^8.62.0",
+    "vite": "^8.1.1"
+  }
+}

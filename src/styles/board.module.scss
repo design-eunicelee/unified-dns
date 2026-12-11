@@ -1,0 +1,1596 @@
+@use "@digicert/dcone-common-ui/src/styles/variables";
+@use "@digicert/dcone-common-ui/src/styles/utils/breakpoints";
+@use "sass:map";
+
+.topbar {
+  height: variables.$spacing-8x;
+  display: flex;
+  align-items: center;
+  padding: 0 clamp(variables.$spacing-xl, 4vw, variables.$spacing-8x);
+  background: variables.$blue-300;
+}
+
+.logo {
+  display: block;
+  width: 12.125rem;
+  height: auto;
+  object-fit: contain;
+}
+
+.wrap {
+  padding: 0 clamp(variables.$spacing-xl, 4vw, variables.$spacing-8x)
+    variables.$spacing-9x;
+}
+
+.boardHead {
+  padding: variables.$spacing-5x
+    clamp(variables.$spacing-xl, 4vw, variables.$spacing-8x) 0;
+}
+
+.boardTitle {
+  margin: 0;
+}
+
+.boardTitleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: variables.$spacing-lg;
+}
+
+.boardSubtitle {
+  display: block;
+  margin-top: variables.$spacing-xs;
+}
+
+.quarterMenu,
+.quarterMenu :global(.ant-dropdown-menu),
+.quarterMenu :global(.ant-dropdown-menu-item),
+.quarterMenu :global(.ant-dropdown-menu-title-content) {
+  font-family: variables.$font-regular !important;
+  font-weight: variables.$font-weight-regular;
+}
+
+.toolbarArea {
+  margin: variables.$spacing-lg 0 variables.$spacing-2x;
+}
+
+.portfolioSummary {
+  margin-top: variables.$spacing-2x;
+  padding: variables.$spacing-lg variables.$spacing-2x;
+  border: 1px solid variables.$neutral-200;
+  border-radius: variables.$border-radius-4px;
+  background: variables.$white;
+}
+
+.capacityWorkload {
+  margin-top: variables.$spacing-lg;
+  padding: variables.$spacing-md variables.$spacing-lg;
+  border: 1px solid variables.$neutral-200;
+  border-radius: variables.$border-radius-4px;
+  background: variables.$white;
+
+  > p { margin: variables.$spacing-sm 0 0; color: variables.$neutral-700; font-size: 13px; }
+}
+.capacityMetrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: variables.$spacing-sm; margin-top: variables.$spacing-sm; }
+.capacityMetrics > div { min-width: 0; padding: variables.$spacing-sm variables.$spacing-md; border-left: 3px solid variables.$blue-200; border-radius: variables.$border-radius-4px; background: variables.$neutral-50; }
+.capacityMetrics > div:nth-child(2) { border-left-color: variables.$teal-600; }.capacityMetrics > div:nth-child(3) { border-left-color: variables.$blue-300; }.capacityMetrics > div:nth-child(4) { border-left-color: variables.$success-100; }
+.capacityMetrics span, .capacityMetrics small { display: block; color: variables.$neutral-700; font-size: 12px; line-height: 16px; }
+.capacityMetrics small { margin-top: 2px; }.capacityMetrics strong { display: block; margin-top: 2px; color: variables.$neutral-900; font-size: 18px; line-height: 24px; }
+.capacityExpanded { margin-top: variables.$spacing-md; padding-top: variables.$spacing-md; border-top: 1px solid variables.$neutral-200; }
+.capacityHeading { display: flex; align-items: center; justify-content: space-between; gap: variables.$spacing-md; }.capacityHeading h3, .capacityHeading p { margin: 0; }.capacityHeading h3 { font-size: 14px; line-height: 20px; }.capacityHeading p { color: variables.$neutral-700; font-size: 12px; line-height: 18px; }
+.workloadTable { width: 100%; margin-top: variables.$spacing-md; border-collapse: collapse; font-size: 13px; }.workloadTable th, .workloadTable td { padding: variables.$spacing-sm; border-bottom: 1px solid variables.$neutral-200; text-align: right; }.workloadTable th:first-child { text-align: left; }.workloadTable thead th { color: variables.$neutral-700; font-size: 12px; font-weight: variables.$font-weight-medium; }
+.capacityEmpty { display: flex; align-items: center; justify-content: space-between; gap: variables.$spacing-lg; margin-top: variables.$spacing-sm; padding: variables.$spacing-md; border: 1px solid variables.$blue-100; border-radius: variables.$border-radius-4px; background: variables.$blue-50; }.capacityEmpty strong { display: block; color: variables.$neutral-900; }.capacityEmpty p { margin: variables.$spacing-xs 0 0; color: variables.$neutral-700; font-size: 13px; }.capacityEmpty :global(button) { flex: 0 0 auto; }
+
+.capacityManager { display: grid; gap: variables.$spacing-xl; padding: variables.$spacing-lg; font-family: variables.$font-regular; }.capacitySection { padding-bottom: variables.$spacing-xl; border-bottom: 1px solid variables.$neutral-200; }.capacitySection:last-child { padding-bottom: 0; border-bottom: 0; }.capacityManagerHeading { display: flex; align-items: center; justify-content: space-between; gap: variables.$spacing-lg; margin-bottom: variables.$spacing-md; }.capacityManagerHeading h2, .capacityManagerHeading p { margin: 0; }.capacityManagerHeading h2 { color: variables.$neutral-900; font-size: 16px; line-height: 24px; }.capacityManagerHeading p, .capacitySectionHint { color: variables.$neutral-700; font-size: 13px; line-height: 20px; }.capacitySectionHint { margin: 0; }
+.capacityAddControl, .capacityFooterActions { display: flex; align-items: center; gap: variables.$spacing-md; }.capacityAddControl select { width: 12rem; }.capacityAddControl select, .capacityManager input, .capacityManager select { min-width: 0; height: 40px; padding: 0 variables.$spacing-sm; border: 1px solid variables.$neutral-300; border-radius: variables.$border-radius-4px; background: variables.$white; color: variables.$neutral-900; font: inherit; font-size: 13px; }.capacityAddControl :global(button), .capacityManagerHeading > :global(button) { height: 40px; }
+.capacityColumnLabels, .capacityEditorRow { display: grid; grid-template-columns: minmax(9rem, 1.25fr) minmax(6rem, .7fr) minmax(8rem, 1fr) minmax(8rem, 1fr) minmax(7rem, .8fr) auto; gap: variables.$spacing-md; align-items: center; }.capacityColumnLabels { padding: 0 variables.$spacing-sm variables.$spacing-xs; color: variables.$neutral-700; font-size: 11px; font-weight: variables.$font-weight-medium; }.capacityEditorRow { padding: variables.$spacing-md variables.$spacing-sm; border-top: 1px solid variables.$neutral-200; }.capacityEditorRow strong { color: variables.$neutral-900; font-size: 13px; }.capacityEditorRow label { display: grid; gap: variables.$spacing-xs; color: variables.$neutral-700; font-size: 11px; }.capacityEditorRow label > span { display: none; }.capacityEditorRow output { display: grid; gap: 1px; color: variables.$neutral-900; font-size: 13px; font-weight: variables.$font-weight-medium; }.capacityEditorRow output small { color: variables.$neutral-700; font-size: 11px; font-weight: variables.$font-weight-regular; }.capacityEditorRow :global(button) { min-width: max-content; }
+.capacityLeaveRow { grid-template-columns: minmax(10rem, 1.2fr) minmax(8rem, 1fr) minmax(8rem, 1fr) minmax(10rem, 1.2fr) auto; }.capacityHolidayRow { grid-template-columns: minmax(9rem, 11rem) minmax(12rem, 18rem) auto; justify-content: start; }.capacityHolidayRow label > span, .capacityLeaveRow label > span { display: block; }.capacityBlankState { display: grid; gap: variables.$spacing-xs; padding: variables.$spacing-lg; border: 1px dashed variables.$neutral-300; border-radius: variables.$border-radius-4px; background: variables.$neutral-50; color: variables.$neutral-700; font-size: 13px; }.capacityBlankState strong { color: variables.$neutral-900; }.capacityFooterActions { justify-content: flex-end; width: 100%; }
+
+@media (max-width: 900px) {
+  .capacityMetrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capacityColumnLabels { display: none; }
+  .capacityEditorRow, .capacityLeaveRow, .capacityHolidayRow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .capacityEditorRow strong { grid-column: 1 / -1; }.capacityEditorRow label > span { display: block; }
+  .capacityEditorRow output { grid-column: 1; }.capacityEditorRow :global(button) { justify-self: start; }
+}
+
+@media (max-width: 560px) {
+  .capacityWorkload { padding: variables.$spacing-md; }.capacityEmpty, .capacityManagerHeading { align-items: flex-start; flex-direction: column; }.capacityEmpty :global(button) { width: 100%; }.capacityAddControl { width: 100%; flex-direction: column; align-items: stretch; }.capacityAddControl select { width: 100%; }.capacityMetrics { grid-template-columns: 1fr; }.capacityEditorRow, .capacityLeaveRow, .capacityHolidayRow { grid-template-columns: 1fr; }.capacityEditorRow output { grid-column: auto; }.capacityFooterActions { justify-content: stretch; }.capacityFooterActions :global(button) { flex: 1; }
+}
+
+.summaryCompactHeader {
+  display: flex;
+  align-items: center;
+  gap: variables.$spacing-lg;
+}
+
+.summaryCompactHeader > :first-child {
+  margin-right: auto;
+}
+.summaryCompactHeader h2 {
+  margin: 0;
+  color: variables.$neutral-900;
+  font-size: 18px;
+  line-height: 24px;
+}
+.inlineProgress {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+.inlineProgress strong {
+  color: variables.$blue-500;
+  font-size: 16px;
+  line-height: 20px;
+}
+.inlineProgress small {
+  color: variables.$neutral-700;
+  font-size: 11px;
+  line-height: 16px;
+}
+.detailsToggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: variables.$blue-500;
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+}
+.detailsToggle:hover,
+.detailsToggle:focus-visible {
+  border-radius: variables.$border-radius-4px;
+  background: variables.$blue-50;
+}
+
+.portfolioExpanded .expandedDetails {
+  margin-top: variables.$spacing-md;
+  padding-top: variables.$spacing-md;
+  border-top: 1px solid variables.$neutral-200;
+}
+
+.summaryHeading,
+.summaryMetrics,
+.summaryBreakdown,
+.breakdownHeading,
+.statusLegend,
+.summaryActions,
+.uxRiskSummary,
+.uxRiskSummary > div {
+  display: flex;
+}
+
+.summaryHeading {
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: variables.$spacing-xl;
+}
+
+.summaryEyebrow,
+.summaryHeading h2,
+.summaryContext,
+.breakdownHeading h3,
+.breakdownHeading span,
+.summaryMetric span,
+.summaryMetric strong,
+.summaryMetric small,
+.summaryActions span,
+.summaryActions strong,
+.summaryActions small,
+.uxRiskSummary > span {
+  display: block;
+}
+
+.summaryEyebrow {
+  margin: 0 0 variables.$spacing-xs;
+  color: variables.$neutral-700;
+  font-size: 11px;
+  font-weight: variables.$font-weight-medium;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.summaryHeading h2,
+.breakdownHeading h3 {
+  margin: 0;
+  color: variables.$neutral-900;
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.summaryContext {
+  max-width: 27rem;
+  margin: 0;
+  color: variables.$neutral-700;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: right;
+}
+
+.summaryMetrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: variables.$spacing-md;
+  margin-top: variables.$spacing-md;
+}
+
+.portfolioSummary .summaryMetric {
+  padding: variables.$spacing-sm variables.$spacing-md;
+  background: transparent;
+}
+.portfolioSummary .summaryMetric strong {
+  margin-top: 0;
+  font-size: 18px;
+  line-height: 24px;
+}
+.portfolioSummary .summaryMetric small {
+  margin-top: 0;
+}
+
+.summaryMetric {
+  min-width: 0;
+  padding: variables.$spacing-md variables.$spacing-lg;
+  border: 1px solid variables.$neutral-200;
+  border-radius: variables.$border-radius-4px;
+  background: variables.$neutral-50;
+  color: variables.$neutral-900;
+  text-align: left;
+}
+
+button.summaryMetric {
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-pressed="true"] {
+    border-color: variables.$blue-300;
+    background: variables.$blue-50;
+  }
+}
+
+.summaryMetric span,
+.summaryActions span,
+.uxRiskSummary > span {
+  color: variables.$neutral-700;
+  font-size: 12px;
+  font-weight: variables.$font-weight-medium;
+}
+
+.summaryMetric strong {
+  margin-top: variables.$spacing-xs;
+  font-size: 22px;
+  line-height: 28px;
+}
+
+.summaryMetric small,
+.summaryActions small {
+  margin-top: variables.$spacing-xs;
+  color: variables.$neutral-700;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.quarterProgress {
+  margin-top: variables.$spacing-lg;
+  padding: variables.$spacing-md 0;
+  border-bottom: 1px solid variables.$neutral-200;
+}
+
+.progressHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: variables.$spacing-md;
+}
+
+.progressHeader h3,
+.progressHeader p {
+  margin: 0;
+}
+.progressHeader h3 {
+  color: variables.$neutral-900;
+  font-size: 14px;
+  line-height: 20px;
+}
+.progressHeader p {
+  margin-top: 2px;
+  color: variables.$neutral-700;
+  font-size: 12px;
+  line-height: 16px;
+}
+.progressHeader strong {
+  color: variables.$blue-500;
+  font-size: 20px;
+  line-height: 24px;
+}
+
+.progressTrack {
+  height: 8px;
+  margin-top: variables.$spacing-sm;
+  overflow: hidden;
+  border-radius: 999px;
+  background: variables.$neutral-200;
+}
+
+.progressTrack span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: variables.$blue-300;
+}
+.quarterProgress > small {
+  display: block;
+  margin-top: variables.$spacing-xs;
+  color: variables.$neutral-700;
+  font-size: 12px;
+}
+
+.summaryBreakdown {
+  align-items: stretch;
+  gap: variables.$spacing-2x;
+  margin-top: variables.$spacing-lg;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) minmax(16rem, 0.7fr);
+  gap: variables.$spacing-2x;
+  margin-top: variables.$spacing-lg;
+}
+
+.expandedDetails .summaryGrid {
+  margin-top: 0;
+}
+
+.statusDistribution {
+  flex: 1 1 58%;
+  min-width: 0;
+  padding: variables.$spacing-md 0;
+}
+
+.planningSnapshot {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: variables.$spacing-sm variables.$spacing-xl;
+  padding-top: variables.$spacing-md;
+}
+
+.planningSnapshot h3 {
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+}
+.snapshotItem span,
+.gapPanel > span {
+  color: variables.$neutral-700;
+  font-size: 12px;
+  font-weight: variables.$font-weight-medium;
+}
+.snapshotItem p {
+  margin: 2px 0 0;
+  color: variables.$neutral-900;
+  font-size: 12px;
+  line-height: 18px;
+}
+.snapshotItem button {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.snapshotItem button:hover,
+.snapshotItem button:focus-visible {
+  color: variables.$blue-500;
+  text-decoration: underline;
+}
+
+.breakdownHeading {
+  align-items: baseline;
+  justify-content: space-between;
+  gap: variables.$spacing-md;
+}
+
+.breakdownHeading h3 {
+  font-size: 14px;
+}
+.breakdownHeading span {
+  color: variables.$neutral-700;
+  font-size: 12px;
+}
+
+.statusBar {
+  display: flex;
+  height: 10px;
+  margin-top: variables.$spacing-md;
+  overflow: hidden;
+  border-radius: 999px;
+  background: variables.$neutral-100;
+}
+
+.statusSegment {
+  min-width: 6px;
+  border: 0;
+  cursor: pointer;
+}
+
+.statusLegend {
+  flex-wrap: wrap;
+  gap: variables.$spacing-xs variables.$spacing-md;
+  margin-top: variables.$spacing-md;
+}
+
+.statusLegend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: variables.$neutral-700;
+  font-size: 12px;
+  cursor: pointer;
+  text-align: left;
+
+  &:hover,
+  &:focus-visible {
+    color: variables.$blue-500;
+    text-decoration: underline;
+  }
+}
+
+.statusLegendMarker {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.status_not_started {
+  background: #a0aab0;
+}
+.status_discovery {
+  background: #2b7a9e;
+}
+.status_in_progress,
+.status_in_dev_locked {
+  background: #2764c6;
+}
+.status_in_review {
+  background: #6b3fa0;
+}
+.status_stakeholder_changes {
+  background: #b0721a;
+}
+.status_dev_changes {
+  background: #1b7a6b;
+}
+.status_qa_review {
+  background: #4a54c4;
+}
+.status_released {
+  background: #1f8a4c;
+}
+.status_parked {
+  background: #7a828d;
+}
+
+.summaryActions {
+  flex: 1 1 36%;
+  flex-direction: column;
+  gap: variables.$spacing-sm;
+  padding-left: variables.$spacing-2x;
+  border-left: 1px solid variables.$neutral-200;
+}
+
+.summaryActions > button {
+  padding: variables.$spacing-sm variables.$spacing-md;
+  border: 1px solid transparent;
+  border-radius: variables.$border-radius-4px;
+  background: transparent;
+  color: variables.$neutral-900;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible,
+  &[aria-pressed="true"] {
+    border-color: variables.$blue-300;
+    background: variables.$blue-50;
+  }
+}
+
+.gapPanel {
+  display: flex;
+  flex-direction: column;
+  gap: variables.$spacing-xs;
+  padding: variables.$spacing-sm variables.$spacing-md;
+}
+.gapPanel strong {
+  font-size: 14px;
+  line-height: 20px;
+}
+.gapPanel button {
+  display: flex;
+  justify-content: space-between;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: variables.$blue-500;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+}
+.gapPanel button:hover,
+.gapPanel button:focus-visible,
+.gapPanel button[aria-pressed="true"] {
+  text-decoration: underline;
+}
+
+.uxHealth {
+  margin-top: variables.$spacing-lg;
+  padding-top: variables.$spacing-md;
+  border-top: 1px solid variables.$neutral-200;
+}
+.uxHealthBar {
+  display: flex;
+  height: 10px;
+  margin-top: variables.$spacing-sm;
+  overflow: hidden;
+  border-radius: 999px;
+  background: variables.$neutral-200;
+}
+.uxHealthBar button {
+  min-width: 5px;
+  border: 0;
+  cursor: pointer;
+}
+.uxHealthBar .notAssessedSegment {
+  background: variables.$neutral-400;
+}
+.uxLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: variables.$spacing-xs variables.$spacing-md;
+  margin-top: variables.$spacing-sm;
+}
+.uxLegend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: variables.$neutral-700;
+  font-size: 12px;
+  cursor: pointer;
+}
+.uxLegend button:hover,
+.uxLegend button:focus-visible {
+  color: variables.$blue-500;
+  text-decoration: underline;
+}
+.uxLegend i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+.notAssessedMarker {
+  background: variables.$neutral-400;
+}
+.notRequiredMarker {
+  border: 1px solid variables.$neutral-500;
+  background: variables.$white;
+}
+
+.summaryActions strong {
+  margin-top: 2px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.uxRiskSummary {
+  flex-direction: column;
+  gap: variables.$spacing-xs;
+  padding: variables.$spacing-sm variables.$spacing-md;
+}
+.uxRiskSummary > div {
+  flex-wrap: wrap;
+  gap: variables.$spacing-xs variables.$spacing-md;
+}
+.uxRiskSummary > div span {
+  font-size: 12px;
+  font-weight: variables.$font-weight-medium;
+}
+.uxRiskButton {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: variables.$spacing-md;
+}
+
+.toolbarLeft {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: variables.$spacing-md;
+  min-width: 0;
+}
+
+.filterControl,
+.viewControl {
+  flex: 0 0 auto;
+}
+
+.filterLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: variables.$spacing-xs;
+}
+
+.filterMenu,
+.filterMenu :global(.ant-dropdown-menu),
+.filterMenu :global(.ant-dropdown-menu-item),
+.filterMenu :global(.ant-dropdown-menu-title-content) {
+  font-family: variables.$font-regular !important;
+  font-weight: variables.$font-weight-regular;
+}
+
+.filterMenu :global(.ant-dropdown-menu) {
+  min-width: 16rem;
+  max-height: min(70vh, 28rem);
+  overflow-y: auto;
+}
+
+.filterCategoryLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: variables.$spacing-2x;
+  width: 100%;
+}
+
+.filterBack {
+  font-family: variables.$font-medium;
+  font-weight: variables.$font-weight-medium;
+}
+
+.toolbarSearch {
+  display: grid;
+  flex: 1 1 auto;
+  min-width: map.get(variables.$form-element-sizes, m);
+}
+
+.toolbarSearch > * {
+  grid-area: 1 / 1;
+}
+
+.toolbarSearch > div,
+.toolbarSearch > div > div,
+.toolbarSearch input {
+  width: 100%;
+  max-width: none;
+}
+
+.toolbarSearch input {
+  padding-left: variables.$spacing-5x;
+}
+
+.searchIcon {
+  z-index: 1;
+  align-self: center;
+  justify-self: start;
+  margin-left: variables.$spacing-md;
+  color: variables.$neutral-700;
+  pointer-events: none;
+}
+
+.viewControl {
+  margin-left: auto;
+  width: max-content;
+}
+
+.viewControl > div {
+  display: flex;
+  width: max-content;
+  white-space: nowrap;
+}
+
+.viewControl :global(button) {
+  width: variables.$spacing-6x;
+  height: variables.$spacing-6x;
+  padding: variables.$spacing-sm;
+}
+
+.viewControl :global(button > span:first-child) {
+  margin-right: 0;
+}
+
+.appliedFilters {
+  margin-top: variables.$spacing-md;
+  padding: variables.$spacing-lg variables.$spacing-2x;
+  border: 1px solid variables.$neutral-300;
+  border-radius: variables.$border-radius-4px;
+  background: variables.$white;
+}
+
+.appliedFiltersHeader,
+.appliedFiltersTitle,
+.appliedFiltersBody,
+.appliedFilterTags {
+  display: flex;
+  align-items: center;
+}
+
+.appliedFiltersHeader {
+  justify-content: space-between;
+  gap: variables.$spacing-lg;
+  margin-bottom: variables.$spacing-md;
+}
+
+.appliedFiltersTitle,
+.appliedFiltersBody {
+  gap: variables.$spacing-md;
+}
+
+.appliedFiltersBody {
+  flex-wrap: wrap;
+}
+
+.appliedFilterTags {
+  flex: 1;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.appliedFilterTags :global([role="listbox"]) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: variables.$spacing-sm;
+  width: 100%;
+}
+
+.appliedFilterTags :global(button[role="option"]) {
+  display: inline-flex;
+  align-items: center;
+  width: max-content;
+  max-width: none;
+  white-space: nowrap;
+}
+
+.appliedFilterTags :global(button[role="option"] > span) {
+  width: auto;
+  max-width: none;
+}
+
+.appliedFilterTags :global(button[role="option"] > button) {
+  flex: 0 0 auto;
+}
+
+.cardSection,
+.cardLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.planningRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quarterTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.quarterTags :global(.dcone-tag) {
+  padding: 1px 6px;
+  font-size: 11px;
+  line-height: 16px;
+}
+
+.planningContext {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  color: #49657e;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.planningLabel {
+  color: #68747f;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cardSection > .sectionLabel + .sectionText,
+.personMeta > .sectionLabel + .sectionText {
+  margin-top: 0;
+}
+
+.sectionLabel {
+  display: block;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: variables.$spacing-2x;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  overflow: hidden;
+  height: 100%;
+  border: 1px solid #e4e8ee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(27, 39, 51, 0.04),
+    0 4px 16px rgba(27, 39, 51, 0.05);
+}
+
+.cardBody {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: variables.$spacing-lg;
+  padding: variables.$spacing-2x;
+}
+
+.parked {
+  opacity: 0.7;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: variables.$spacing-lg;
+  min-width: 0;
+}
+
+.cardTop h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 28px;
+}
+
+.tableTitleButton {
+  display: block;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+.cardTitleRow {
+  min-width: 0;
+}
+
+.cardTitleButton {
+  display: inline;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+
+  &:hover,
+  &:focus-visible {
+    text-decoration: underline;
+  }
+}
+
+.detailsIconInline {
+  display: inline;
+  margin-left: variables.$spacing-xs;
+}
+
+.titleEnd {
+  white-space: nowrap;
+}
+
+.detailsIconButton {
+  display: inline;
+  vertical-align: middle;
+  opacity: 0.68;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 1;
+  }
+}
+
+.statusBadge {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.statusIcon {
+  width: 0.5rem;
+  height: 0.5rem;
+  flex-shrink: 0;
+}
+
+.lockedStatusIcon {
+  width: 0.625rem;
+  height: 0.625rem;
+}
+
+.parkedBadge {
+  border: 1px dashed currentColor;
+}
+
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: variables.$spacing-sm;
+  margin: 0;
+  padding: variables.$spacing-sm variables.$spacing-md;
+  border: 1px solid #f3c4c4;
+  border-radius: 8px;
+  color: #c0392b;
+  background: #fdecec;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.team {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: variables.$spacing-lg;
+  row-gap: variables.$spacing-sm;
+  margin: 0;
+}
+
+.person {
+  display: flex;
+  align-items: center;
+  gap: variables.$spacing-sm;
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  background: variables.$neutral-500;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.personMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.team .sectionLabel {
+  font-size: 10px;
+  line-height: 14px;
+}
+
+.team .sectionText {
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.personCompact {
+  white-space: nowrap;
+}
+
+.personCompact .avatar {
+  width: 24px;
+  height: 24px;
+  font-size: 10px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: variables.$spacing-sm;
+  margin: 0;
+}
+
+.muted {
+  color: #8a94a1;
+  font-size: 13px;
+  font-style: italic;
+}
+
+.placeholder {
+  color: #8a94a1 !important;
+  font-style: italic;
+  font-weight: variables.$font-weight-regular !important;
+}
+
+.cardSection .sectionText {
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.updatedAt {
+  margin-top: auto;
+  padding-top: variables.$spacing-xs;
+  color: #757d82;
+  font-size: 12px !important;
+  line-height: 16px;
+}
+
+.uxFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 52px;
+  margin: auto 0 0;
+  padding: variables.$spacing-md variables.$spacing-2x;
+  border: 0;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+}
+
+.uxFooter > span {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.uxFooter strong {
+  font-size: 14px;
+  letter-spacing: 0.4px;
+  text-transform: uppercase;
+}
+
+.uxLabel {
+  font-size: 10px !important;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.uxFooter small {
+  font-size: 13px;
+}
+
+.uxUnset {
+  justify-content: flex-start;
+  min-height: 48px;
+  padding: 0 variables.$spacing-2x;
+  color: #8a94a1 !important;
+  background: #eef1f5 !important;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: variables.$font-weight-regular;
+  cursor: default;
+  transition:
+    background-color 140ms ease,
+    color 140ms ease,
+    box-shadow 140ms ease;
+}
+
+button.uxUnset:hover {
+  color: #145b8c !important;
+  background: #e2eaf2 !important;
+  box-shadow: inset 0 2px 0 rgb(20 91 140 / 18%);
+  cursor: pointer;
+}
+
+button.uxUnset:focus-visible {
+  outline: 2px solid #145b8c;
+  outline-offset: -2px;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  border: 1px solid #e4e8ee;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(27, 39, 51, 0.04),
+    0 4px 16px rgba(27, 39, 51, 0.05);
+}
+
+.tableWrap table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.tableWrap th {
+  padding: 13px 16px;
+  border-bottom: 1px solid #e4e8ee;
+  color: #8a94a1;
+  background: #fafbfc;
+  font-size: 11px;
+  letter-spacing: 0.5px;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.tableWrap th button {
+  display: flex;
+  gap: 5px;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  text-transform: inherit;
+  cursor: pointer;
+}
+
+.tableWrap th button span {
+  font-size: 9px;
+}
+
+.tableWrap td {
+  padding: 14px 16px;
+  border-bottom: 1px solid #eef1f5;
+  vertical-align: top;
+}
+
+.tableWrap tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.tableWrap tbody tr:hover {
+  background: #fafbfc;
+}
+
+.tableWrap td:first-child strong,
+.tableWrap td:first-child small {
+  display: block;
+}
+
+.tableWrap td:first-child small {
+  max-width: 300px;
+  margin-top: 2px;
+  color: #5a6675;
+  font-size: 12.5px;
+}
+
+.tableLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tableLinks a {
+  display: inline-flex;
+  align-items: center;
+  gap: variables.$spacing-xs;
+  color: #2764c6;
+  text-decoration: none;
+}
+
+.tableWarning {
+  color: #c0392b;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.uxChip {
+  display: inline-flex;
+  gap: 6px;
+  padding: 5px 10px;
+  border: 0;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.uxChip span {
+  font-weight: 500;
+  text-transform: none;
+}
+
+.empty {
+  padding: 60px 20px;
+  color: #8a94a1;
+  font-size: 15px;
+  text-align: center;
+}
+
+.modalOverlay {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(20, 28, 38, 0.5);
+}
+
+.modal {
+  overflow: auto;
+  width: min(560px, 100%);
+  max-height: 90vh;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.3);
+}
+
+.modal header {
+  position: relative;
+  padding: 20px 26px;
+  color: #fff;
+
+  > span,
+  > h2 {
+    color: #fff !important;
+  }
+}
+
+.modal header > span {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.modal header h2 {
+  margin: 4px 0 0;
+  font-size: 20px;
+}
+
+.modal header p {
+  margin: 4px 0 0;
+  font-size: 14px;
+}
+
+.modal header button {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.22);
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.modalBody {
+  padding: 22px 26px 26px;
+}
+
+.modalAction {
+  display: flex;
+  justify-content: center;
+  // padding: 24px 0 4px;
+}
+
+.shipModal {
+  position: relative;
+  overflow: hidden;
+}
+.shipModalBody {
+  padding: 0 0 26px;
+}
+.shipModalClose {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  right: 14px;
+  display: grid;
+  width: 30px;
+  height: 30px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 16%);
+  color: #fff;
+  cursor: pointer;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.modalBody dl,
+.modalBody dd {
+  margin: 0;
+}
+
+.modalBody dl > div {
+  margin-bottom: 16px;
+}
+
+.modalBody dt {
+  margin-bottom: 3px;
+  color: #8a94a1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.modalBody dd {
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.modalBody ul {
+  margin: 4px 0 0;
+  padding-left: 20px;
+}
+
+.accepted,
+.notAccepted,
+.unknownAccepted {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 16px;
+}
+
+.accepted {
+  color: #1f8a4c;
+  background: #e6f5ec;
+}
+
+.notAccepted {
+  color: #c0392b;
+  background: #fdecec;
+}
+
+.unknownAccepted {
+  color: #5a6675;
+  background: #eef1f5;
+}
+
+.srOnly {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip: rect(0, 0, 0, 0);
+}
+
+@media (min-width: 721px) and (max-width: 1120px) {
+  .summaryMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .summaryBreakdown {
+    flex-direction: column;
+  }
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+  .summaryActions {
+    padding-left: 0;
+    border-top: 1px solid variables.$neutral-200;
+    border-left: 0;
+    padding-top: variables.$spacing-md;
+  }
+
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 720px) {
+  .summaryCompactHeader {
+    flex-wrap: wrap;
+  }
+  .summaryCompactHeader > :first-child {
+    min-width: 100%;
+  }
+  .inlineProgress {
+    align-items: flex-start;
+  }
+  .summaryHeading {
+    flex-direction: column;
+  }
+  .summaryContext {
+    max-width: none;
+    text-align: left;
+  }
+  .summaryMetrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .summaryBreakdown {
+    flex-direction: column;
+  }
+  .summaryGrid {
+    grid-template-columns: 1fr;
+  }
+  .planningSnapshot {
+    grid-template-columns: 1fr;
+  }
+  .summaryActions {
+    padding-left: 0;
+    border-top: 1px solid variables.$neutral-200;
+    border-left: 0;
+    padding-top: variables.$spacing-md;
+  }
+}
+
+@media (max-width: #{breakpoints.$medium-alt - breakpoints.$breakpoint-offset}) {
+  .appliedFilters {
+    padding: variables.$spacing-lg;
+  }
+
+  .appliedFiltersHeader {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: variables.$spacing-sm;
+  }
+}
+
+@media (max-width: #{breakpoints.$small - breakpoints.$breakpoint-offset}) {
+  .toolbar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .toolbarLeft {
+    display: contents;
+  }
+
+  .filterControl {
+    justify-self: start;
+  }
+
+  .toolbarSearch {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .viewControl {
+    justify-self: end;
+    margin-left: 0;
+  }
+
+  .appliedFilterTags :global(button[role="option"]) {
+    max-width: 100%;
+  }
+
+  .appliedFilterTags :global(button[role="option"] > span) {
+    overflow: hidden;
+    min-width: 0;
+    max-width: 100%;
+    text-overflow: ellipsis;
+  }
+}
+
+@media (max-width: 720px) {
+  .boardHead {
+    padding-top: variables.$spacing-3x;
+  }
+
+  .boardTitleRow {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .grid {
+    grid-template-columns: 1fr;
+  }
+
+  .uxFooter {
+    align-items: flex-start;
+  }
+
+  .uxFooter > span {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+// The planning table reserves readable project/owner columns instead of
+// allowing long owner lists to squeeze project titles into a few characters.
+.tableWrap .planningTable {
+  table-layout: fixed;
+  min-width: 1280px;
+  th,
+  td {
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+  td:first-child small {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+.planningTable {
+  .personCompact {
+    white-space: normal;
+    min-width: 0;
+  }
+  .personMeta {
+    min-width: 0;
+  }
+  .uxChip {
+    white-space: normal;
+    flex-wrap: wrap;
+    text-align: left;
+  }
+  .tableLinks a {
+    overflow-wrap: anywhere;
+  }
+}

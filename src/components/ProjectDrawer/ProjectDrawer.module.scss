@@ -1,0 +1,289 @@
+@use '@digicert/dcone-common-ui/src/styles/variables';
+
+.headerLabel {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.headerName {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.headerBadges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.content {
+  font-family: variables.$font-regular;
+  color: variables.$neutral-900;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: variables.$neutral-50;
+}
+.section {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 8px;
+  background: variables.$white;
+  border: 1px solid variables.$neutral-200;
+}
+.sectionTitle { margin: 0; font-size: 15px; line-height: 20px; font-weight: 600; color: variables.$neutral-900; }
+.sectionHeader { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.fieldValue { font-size: 14px; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+.fieldGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 16px; }
+.fieldGrid3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.fieldFull { grid-column: 1 / -1; }
+.supportGrid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.linkGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 4px;
+  background: variables.$neutral-50;
+  a { font-size: 13px; line-height: 1.5; }
+}
+.reasonsList { margin: 0; padding-left: 18px; white-space: normal; li + li { margin-top: 4px; } }
+.attentionList { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; li { display: grid; gap: 4px; } }
+.quarterCell { display: inline-flex; align-items: center; gap: 4px; }
+.notesToggle { height: auto; padding: 4px; }
+.quarterNote { background: variables.$neutral-50; border-radius: 4px; padding: 12px; display: grid; gap: 4px; }
+.healthPanel { overflow: hidden; border-radius: 8px; background: variables.$white; }
+.healthHeader { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.riskLabel { display: block; font-size: 20px; font-weight: 600; line-height: 1.4; }
+.riskHelper { display: block; font-size: 14px; font-weight: 500; line-height: 1.35; }
+.assessedDate { display: block; font-size: 12px; margin-top: 2px; color: variables.$neutral-700; }
+.score { font-size: 26px; white-space: nowrap; small { font-size: 14px; font-weight: 400; } }
+.healthBody { display: grid; gap: 12px; }
+.acceptance { background: variables.$neutral-50; padding: 10px 12px; border-radius: 4px; }
+.assessmentHistory { display: grid; gap: 4px; margin: 0 16px; padding-top: 10px; border-top: 1px solid variables.$neutral-200; color: variables.$neutral-700; font-size: 12px; }
+.assessmentHistoryRow { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.notAssessed { margin: 0; color: variables.$neutral-700; font-size: 14px; }
+.blocker { margin: 0; padding: 10px 12px; background: #fdecec; border-radius: 4px; font-size: 14px; }
+@media (max-width: 600px) {
+  .content { padding: 12px; }
+  .supportGrid { grid-template-columns: minmax(0, 1fr); }
+  .fieldGrid3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+.artifactGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; align-items: start; }
+
+.editLoading {
+  min-height: 320px;
+  display: grid;
+  place-items: center;
+}
+.editForm {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.editSection {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid variables.$neutral-200;
+  border-radius: 8px;
+  background: variables.$white;
+  &[open] > summary { margin-bottom: 14px; }
+  > summary {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    cursor: pointer;
+    list-style: none;
+    color: variables.$neutral-900;
+    &::-webkit-details-marker { display: none; }
+    &::before { content: '›'; font-size: 18px; transform: rotate(0); transition: transform 120ms ease; }
+    span { font-size: 15px; font-weight: 600; }
+    small { color: variables.$neutral-600; font-size: 12px; }
+  }
+  &[open] > summary::before { transform: rotate(90deg); }
+}
+.editSectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+  h2 { margin: 1px 0 0; font-size: 15px; line-height: 20px; }
+}
+.sectionEyebrow {
+  display: block;
+  color: variables.$neutral-600;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.editGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 14px;
+}
+.editField {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+  > span { color: variables.$neutral-700; font-size: 12px; font-weight: 600; }
+}
+.fieldHelper { color: variables.$neutral-700; font-size: 12px; font-weight: 400; line-height: 1.35; }
+.editFieldFull { grid-column: 1 / -1; }
+.nativeControl {
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 9px;
+  border: 1px solid variables.$neutral-300;
+  border-radius: 4px;
+  background: variables.$white;
+  color: variables.$neutral-900;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+  &:focus { border-color: variables.$blue-500; outline: 2px solid rgba(0, 116, 195, .16); outline-offset: 0; }
+  &:disabled { background: variables.$neutral-100; cursor: not-allowed; }
+}
+.textArea { min-height: 66px; resize: vertical; }
+.fieldError, .sectionError, .saveError { color: variables.$error-200; }
+.fieldError { font-size: 12px; }
+.sectionError { margin: 8px 0 0; font-size: 12px; }
+.toggleGroup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.toggleRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  border: 1px solid variables.$neutral-200;
+  border-radius: 5px;
+  cursor: pointer;
+  input { margin: 3px 0 0; accent-color: variables.$blue-600; }
+  span { display: grid; gap: 2px; }
+  strong { font-size: 13px; }
+  small { color: variables.$neutral-600; font-size: 11px; line-height: 1.4; }
+}
+.quarterEditList, .linkEditList, .attentionEditList { display: grid; gap: 10px; }
+.quarterEditCard, .linkEditRow, .attentionEditRow {
+  padding: 12px;
+  border: 1px solid variables.$neutral-200;
+  border-radius: 6px;
+  background: variables.$neutral-50;
+}
+.quarterEditHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  strong { font-size: 14px; }
+}
+.quarterEditGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.allocationEditor { margin-top: 12px; padding-top: 12px; border-top: 1px solid variables.$neutral-200; }
+.allocationEditor > strong { display: block; font-size: 13px; }.allocationEditor > p { margin: 6px 0 0; color: variables.$neutral-700; font-size: 12px; }
+.allocationEditor label { display: grid; grid-template-columns: minmax(10rem, 1fr) minmax(6rem, 9rem); align-items: center; gap: 10px; margin-top: 8px; color: variables.$neutral-700; font-size: 12px; }
+.readOnlyValue {
+  display: flex;
+  min-height: 34px;
+  align-items: center;
+  padding: 6px 9px;
+  border: 1px solid variables.$neutral-200;
+  border-radius: 4px;
+  background: variables.$neutral-100;
+  font-size: 13px;
+  font-weight: 600;
+}
+.peopleEditGrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 20px; }
+.peopleSelect {
+  :global(.ant-select-selector) {
+    min-height: 40px !important;
+    padding: 4px 10px !important;
+    font-family: variables.$font-regular;
+    font-size: 14px;
+  }
+  :global(.ant-select-selection-overflow) { gap: 4px; }
+  :global(.ant-select-selection-item) {
+    height: 22px;
+    margin-inline-end: 2px;
+    padding-inline: 7px 5px;
+    border-radius: 12px;
+    font-family: variables.$font-regular;
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 20px;
+  }
+  :global(.ant-select-selection-search-input) { font-size: 14px; }
+}
+.linkEditRow {
+  display: grid;
+  grid-template-columns: minmax(130px, .55fr) minmax(140px, .8fr) minmax(220px, 1.65fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.linkFields { display: contents; }
+.linkRowActions { display: flex; align-items: center; gap: 2px; padding-bottom: 3px; }
+.linkEditRow > .sectionError { grid-column: 1 / -1; margin: 0; }
+.attentionEditRow {
+  display: grid;
+  grid-template-columns: minmax(160px, .7fr) minmax(220px, 1.3fr) auto;
+  align-items: end;
+  gap: 10px;
+}
+.attentionHistory {
+  display: grid;
+  gap: 6px;
+  padding-top: 10px;
+  border-top: 1px solid variables.$neutral-200;
+  > strong { color: variables.$neutral-700; font-size: 12px; }
+  > div { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 12px; }
+}
+.compactEmpty { margin: 0; color: variables.$neutral-600; font-size: 13px; }
+.readOnlyNotice {
+  display: grid;
+  gap: 12px;
+  padding: 14px;
+  border: 1px solid variables.$neutral-200;
+  border-radius: 6px;
+  background: variables.$neutral-50;
+  font-size: 13px;
+  > strong { color: variables.$neutral-900; }
+  span { color: variables.$neutral-600; }
+}
+.uxHealthAction { display: flex; justify-content: flex-start; padding-top: 2px; }
+.archiveSection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  h2 { margin: 0 0 2px; font-size: 14px; }
+  p { margin: 0; color: variables.$neutral-600; font-size: 12px; }
+}
+.editFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.editFooterStatus { color: variables.$neutral-600; font-size: 12px; }
+.editFooterActions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; margin-left: auto; }
+
+@media (max-width: 700px) {
+  .editGrid, .peopleEditGrid, .toggleGroup { grid-template-columns: minmax(0, 1fr); }
+  .quarterEditGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .attentionEditRow, .linkEditRow { grid-template-columns: minmax(0, 1fr); align-items: stretch; }
+  .linkRowActions { padding-bottom: 0; }
+  .editFooter { align-items: flex-start; flex-direction: column; }
+  .editFooterActions { width: 100%; margin-left: 0; }
+}

@@ -1,0 +1,50 @@
+@use '@digicert/dcone-common-ui/src/styles/variables';
+
+:root {
+  font-family: variables.$font-regular;
+  color: #1b2733;
+  background: #f6f8fa;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  font-family: variables.$font-regular;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+// Ant Design dropdowns render in a portal outside the board root. Set the
+// project font explicitly there so menu items cannot fall back to browser or
+// Ant defaults.
+.ant-dropdown,
+.ant-dropdown-menu,
+.ant-dropdown-menu-item,
+.ant-dropdown-menu-title-content {
+  font-family: variables.$font-regular !important;
+}
+
+button:focus-visible,
+input:focus-visible,
+summary:focus-visible,
+a:focus-visible {
+  outline: 2px solid #1f57ad;
+  outline-offset: 2px;
+}
+
+.ant-tooltip-inner {
+  font-family: variables.$font-medium;
+  font-size: 14px;
+  line-height: 20px;
+}
